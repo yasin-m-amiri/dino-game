@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dino Game نهایی با پرش طولانی‌تر</title>
+  <style>
+    html, body {
+      margin: 0; padding: 0;
+      height: 100%; width: 100%;
+      overflow: hidden;
+      font-family: sans-serif;
+      background: url('https://img.freepik.com/premium-photo/digital-painting-nature-sunset-close-shot-background_549284-712.jpg') no-repeat center center fixed;
+      background-size: cover;
+      display: flex; justify-content: center; align-items: center;
+    }
+
+    #game {
+      position: relative;
+      width: 100vw; height: 100vh;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    #score {
+      position: absolute;
+      top: 2vh; left: 2vw;
+      font-size: 3vh; font-weight: bold;
+      color: white;
+      text-shadow: 1px 1px 2px black;
+      z-index: 20;
+      user-select: none;
+    }
+
+    #dino {
+      position: absolute;
+      bottom: 10vh; left: 10vw;
+      width: 6vw;
+      height: auto;
+      user-select: none;
+      z-index: 10;
+    }
+
+    #obstacle {
+      position: absolute;
+      bottom: 10vh;
+      right: -5vw;
+      width: 2vw;
+      height: 7vh;
+      background-color: #4b6b3c;
+      border: 2px dotted black;
+      z-index: 10;
+    }
+
+    .jump {
+      animation: jump 1s ease-out;
+    }
+
+    @keyframes jump {
+      0% { bottom: 10vh; }
+      50% { bottom: 40vh; }
+      100% { bottom: 10vh; }
+    }
+
+    #game-over {
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 6vh;
+      font-weight: bold;
+      color: gold;
+      text-shadow: 1px 1px 3px black;
+      display: none;
+      z-index: 30;
+      text-align: center;
+      user-select: none;
+    }
+
+    #restart-btn {
+      position: absolute;
+      top: 55%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 1vh 2vw;
+      font-size: 3vh;
+      font-weight: bold;
+      background-color: gold;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      display: none;
+      z-index: 30;
+      box-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+      transition: background-color 0.3s ease;
+      user-select: none;
+    }
+
+    #restart-btn:hover {
+      background-color: #ccaa00;
+    }
+  </style>
+</head>
+<body>
+  <div id="game">
+    <div id="score">امتیاز: 0</div>
+    <img id="dino" src="https://www.pngmart.com/files/23/Dino-PNG-HD-Isolated.png" alt="دایناسور" />
+    <div id="obstacle"></div>
+    <div id="game-over">بازی تمام شد!</div>
+    <button id="restart-btn">شروع مجدد</button>
+  </div>
+
+  <script src="dino.js"></script>
+</body>
+</html>
